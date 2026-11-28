@@ -23,7 +23,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useAdminAccess } from "@/hooks/useAdminAccess";
 import { useAdminSupportUnread } from "@/hooks/useAdminSupportUnread";
 import logoImage from "@/assets/logo.png";
@@ -49,12 +49,6 @@ const mainItems = [
 
 const packagesItems = [
   { title: "Get Premium / Kupi Premium", url: "/get-premium", icon: Crown, highlight: true },
-];
-
-const premiumItems = [
-  { title: "Premium Ticket", url: "/premium-tickets", icon: Ticket },
-  { title: "Premium Tips", url: "/single-tips?view=premium", icon: Crown },
-  { title: "Risk of the Day", url: "/single-tips?view=risk", icon: AlertTriangle },
 ];
 
 const tools = [
@@ -89,7 +83,6 @@ export function AppSidebar() {
   }, [currentUrl, isMobile, setOpenMobile]);
 
   const isActive = (path: string) => currentPath === path;
-  const isUrlActive = (url: string) => currentUrl === url;
 
   return (
     <Sidebar className="border-r border-sidebar-border shadow-xl">
@@ -233,24 +226,6 @@ export function AppSidebar() {
                       <item.icon className="h-5 w-5 text-yellow-400" fill="currentColor" />
                       {!collapsed && <span>{item.title}</span>}
                     </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-              {premiumItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <Link
-                      to={item.url}
-                      onClick={() => isMobile && setOpenMobile(false)}
-                      className={`flex items-center gap-2.5 px-3 py-1.5 pl-4 rounded-md text-[13px] font-medium transition-colors hover:bg-sidebar-accent ${
-                        isUrlActive(item.url)
-                          ? "bg-primary/20 text-primary"
-                          : "text-sidebar-foreground/85"
-                      }`}
-                    >
-                      <item.icon className="h-4 w-4" />
-                      {!collapsed && <span>{item.title}</span>}
-                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
