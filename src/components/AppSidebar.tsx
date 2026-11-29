@@ -44,7 +44,7 @@ import {
 
 const mainItems = [
   { title: "Free Tips", url: "/single-tips", icon: Lightbulb },
-  { title: "Tiket / Bet Slip", url: "/tickets", icon: Ticket },
+  { title: "Premium Ticket", url: "/premium-tickets", icon: Ticket },
 ];
 
 const packagesItems = [
@@ -131,18 +131,6 @@ export function AppSidebar() {
                 >
                    <Home className="h-5 w-5" />
                   {!collapsed && <span>Dashboard</span>}
-                </NavLink>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <NavLink 
-                  to="/sure-odds" 
-                  className="flex items-center gap-2 px-3 py-2 rounded-md text-base font-bold transition-colors hover:bg-sidebar-accent"
-                  activeClassName="bg-primary/20 text-primary"
-                >
-                  <Ticket className="h-5 w-5" />
-                  {!collapsed && <span>Sure Odds 2+</span>}
                 </NavLink>
               </SidebarMenuButton>
             </SidebarMenuItem>

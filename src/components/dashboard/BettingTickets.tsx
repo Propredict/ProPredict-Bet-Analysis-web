@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Ticket, Sparkles, Star, Crown, Loader2, ChevronRight, Crosshair, Lightbulb, ArrowRight, ShoppingBag } from "lucide-react";
-import { startSureOddsPurchase } from "@/lib/sureOddsPurchase";
-import { trackSureOddsEvent } from "@/lib/sureOddsAnalytics";
 
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -18,9 +16,7 @@ import { usePlatform } from "@/hooks/usePlatform";
 import TicketCard, { type BettingTicket } from "./TicketCard";
 import { PricingModal } from "@/components/PricingModal";
 
-import dailyFreeTicketCard from "@/assets/daily-free-ticket-card-updated.png";
 import premiumTicketCard from "@/assets/premium-ticket-card-updated.png";
-import sureOddsStadiumCard from "@/assets/sure-odds-stadium-card.jpg";
 import dailyTipsCard from "@/assets/daily-tips-card.jpg";
 import premiumTipsCard from "@/assets/premium-tips-card.jpg";
 
@@ -156,19 +152,9 @@ export function BettingTickets() {
 
   // Shared dashboard layout for web and Android.
   {
-    const freeCount = todayDbTickets.filter((t: any) => t.tier === "daily").length;
     const premiumCount = todayDbTickets.filter((t: any) => t.tier === "premium").length;
 
     const topCards = [
-      {
-        img: dailyFreeTicketCard,
-        alt: "Daily Free Ticket — Today's AI selected matches, free for all users",
-        to: "/tickets",
-        border: "border-primary/50 hover:border-primary",
-        shadow: "shadow-primary/20 hover:shadow-primary/35",
-        count: freeCount,
-        countClass: "bg-card/95 text-primary",
-      },
       {
         img: premiumTicketCard,
         alt: "Premium Ticket — Exclusive picks, higher odds, only for Premium members",
@@ -280,49 +266,6 @@ export function BettingTickets() {
               )}
             </button>
           ))}
-        </div>
-
-        {/* Row 2 — Sure Odds 2+ full-width kocka (bigger, ball symbol, open + buy) */}
-        <div className="group relative block min-h-52 w-full overflow-hidden rounded-2xl border-2 border-success/60 bg-sidebar text-left shadow-lg shadow-success/20 transition-all hover:-translate-y-1 hover:border-success hover:shadow-2xl hover:shadow-success/35 sm:min-h-64">
-          <img
-            src={sureOddsStadiumCard}
-            alt="Sure Odds 2+ Ticket — High confidence Ticket. Sigurna kvota >2."
-            loading="lazy"
-            width={1536}
-            height={640}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-sidebar/80 via-sidebar/20 to-transparent" />
-          <div className="relative flex min-h-52 w-[68%] flex-col justify-center gap-2 p-4 sm:min-h-64 sm:gap-3 sm:p-8">
-            <span className="text-3xl font-black uppercase leading-none text-sidebar-foreground drop-shadow-md sm:text-5xl">
-              Sure <span className="text-success">Odds 2+</span> Ticket
-            </span>
-            <span className="text-xs font-extrabold leading-snug text-sidebar-foreground/90 sm:text-lg">
-              High confidence Ticket / Sigurna kvota &gt;2
-            </span>
-            <span className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() => navigate("/sure-odds")}
-                className="h-9 gap-1.5 rounded-lg bg-card px-3 text-xs font-black text-foreground shadow-md hover:bg-card/90 sm:h-10 sm:px-4 sm:text-sm"
-              >
-                Open / Otvori
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
-              </Button>
-              <Button
-                type="button"
-                onClick={() => {
-                  void trackSureOddsEvent("cta_click", "dashboard");
-                  startSureOddsPurchase(undefined, "dashboard");
-                }}
-                className="h-9 gap-1.5 rounded-lg bg-success px-3 text-xs font-black text-success-foreground shadow-md transition-transform hover:scale-[1.03] hover:bg-success/90 sm:h-10 sm:px-4 sm:text-sm"
-              >
-                <ShoppingBag className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                Get Ticket / Kupi tiket
-              </Button>
-            </span>
-          </div>
         </div>
 
         {/* Row 3 — Daily Tips & Premium Tips kocke (same size as ticket cards) */}
