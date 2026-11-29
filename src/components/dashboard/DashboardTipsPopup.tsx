@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, Ticket, Crown, TicketCheck, Target, ChevronRight, X } from "lucide-react";
+import { Sparkles, Brain, TicketCheck, ChevronRight, X } from "lucide-react";
 import { getIsAndroidApp } from "@/hooks/usePlatform";
 import {
   Dialog,
@@ -13,11 +13,9 @@ import { canShowPopup, markPopupShown, msUntilNextPopup } from "@/lib/popupCoold
 const SESSION_KEY = "propredict:tips_popup_shown_v7";
 
 const categories = [
-  { label: "🎯 Risk of the Day", sub: "🔥 High odds pick • Unlock instantly", icon: Target, color: "text-primary", path: "/risk-of-the-day" },
-  { label: "Sure Odds 2+ Ticket", sub: "🎫 Daily ticket • Higher confidence", icon: Ticket, color: "text-primary", path: "/exclusive-tickets" },
-  { label: "Premium Picks", sub: "🔒 Exclusive picks • Members only", icon: Crown, color: "text-primary", path: "/premium-tips" },
-  { label: "Daily Picks", sub: "✅ Free picks available today", icon: Sparkles, color: "text-primary", path: "/daily-tips" },
+  { label: "Free Tips", sub: "✅ Free picks available today", icon: Sparkles, color: "text-primary", path: "/daily-tips" },
   { label: "Premium Ticket", sub: "👑 Today's Premium ticket • Members only", icon: TicketCheck, color: "text-primary", path: "/premium-tickets" },
+  { label: "Today's Predictions", sub: "⚽ Today's AI match predictions", icon: Brain, color: "text-primary", path: "/ai-predictions" },
 ];
 
 export function DashboardTipsPopup() {

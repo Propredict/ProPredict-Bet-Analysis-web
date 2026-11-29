@@ -18,7 +18,6 @@ import { PricingModal } from "@/components/PricingModal";
 
 import premiumTicketCard from "@/assets/premium-ticket-card-updated.png";
 import dailyTipsCard from "@/assets/daily-tips-card.jpg";
-import premiumTipsCard from "@/assets/premium-tips-card.jpg";
 
 type TabType = "daily" | "exclusive" | "premium";
 
@@ -178,18 +177,6 @@ export function BettingTickets() {
         to: "/single-tips",
         border: "border-primary/50 hover:border-primary",
         shadow: "shadow-primary/20 hover:shadow-primary/35",
-      },
-      {
-        img: premiumTipsCard,
-        alt: "Premium Tips — Top picks for Premium members. Maximum edge.",
-        titleA: "Premium",
-        titleB: "Tips",
-        titleBClass: "text-violet-300",
-        subtitle: "Premium predikcije",
-        desc: "Top picks for Premium members. Maximum edge.",
-        to: "/single-tips?view=premium",
-        border: "border-violet-500/50 hover:border-violet-500",
-        shadow: "shadow-violet-500/20 hover:shadow-violet-500/35",
       },
     ];
 
