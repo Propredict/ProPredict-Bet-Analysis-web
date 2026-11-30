@@ -1194,64 +1194,21 @@ export default function AIPredictions() {
                       🔒 {tierCounts.premium} Premium picks locked
                     </Badge>
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 md:gap-2">
-                    {featuredPredictions.filter(p => getPredictionTier(p) === "premium").map((prediction) => {
-                      // Use the same probability used for tier assignment (≥85% for Premium)
-                      const displayedPct = Math.max(prediction.confidence ?? 0, getBestMarketProbability(prediction));
-                      return (
-                          <Card key={`teaser-prem-${prediction.id}`} className="bg-card border-blue-500/20 overflow-hidden rounded relative">
-                            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent pointer-events-none" />
-                            <CardContent className="p-0 relative">
-                              <div className="px-3 py-2 flex items-center justify-between border-b border-blue-500/10">
-                                <Badge className="bg-gradient-to-r from-blue-500 to-blue-500 text-white border-0 text-[8px] px-1.5 py-0.5 rounded">
-                                  <Crown className="w-2.5 h-2.5 mr-0.5 fill-current" /> PREMIUM
-                                </Badge>
-                                <span className="text-[9px] text-muted-foreground">{prediction.league || "League"}</span>
-                              </div>
-                              <div className="p-3 space-y-2">
-                                 <h3 className="font-extrabold uppercase tracking-wide text-base md:text-lg text-sidebar text-center truncate">
-                                   {prediction.home_team} vs {prediction.away_team}
-                                 </h3>
-                                <div className="flex items-center gap-2">
-                                  <span className={cn(
-                                    "text-xl font-extrabold",
-                                    displayedPct >= 85 ? "text-green-400" : "text-blue-400"
-                                  )}>
-                                    {displayedPct}%
-                                  </span>
-                                  <Badge className="bg-green-500/20 text-green-400 border-green-500/30 text-[8px] px-1.5 py-0.5 rounded">
-                                    🔥 HIGH CONFIDENCE
-                                  </Badge>
-                                </div>
-                                {displayedPct >= 85 && (
-                                  <div className="flex items-center gap-1">
-                                    <Sparkles className="w-3 h-3 text-blue-400" />
-                                    <span className="text-[9px] font-bold text-blue-400">💎 AI Edge Detected</span>
-                                  </div>
-                                )}
-                                <div className="flex items-center gap-1.5 py-1 px-2 rounded bg-blue-500/5 border border-blue-500/15">
-                                  <Lock className="w-3 h-3 text-blue-400" />
-                                  <span className="text-[9px] font-medium text-blue-400/90">🔒 High confidence pick locked</span>
-                                </div>
-                                <p className="text-[8px] text-blue-400/60 pl-0.5">💎 Strong AI edge detected</p>
-                                <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 text-[7px] px-1.5 py-0 rounded w-fit">
-                                  🔥 Top pick today
-                                </Badge>
-                                <div className="h-2 bg-secondary rounded-full overflow-hidden shadow-[0_0_6px_rgba(8,120,249,0.3)]">
-                                  <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-400 shadow-[0_0_8px_rgba(8,120,249,0.5)]" style={{ width: `${Math.max(10, displayedPct)}%` }} />
-                                </div>
-                                <Button
-                                  onClick={() => navigate("/get-premium")}
-                                  className="w-full h-7 text-[10px] bg-gradient-to-r from-blue-500 to-blue-500 hover:opacity-90 text-white border-0 font-medium rounded gap-1"
-                                >
-                                  <Crown className="w-3 h-3 fill-current" />
-                                  💎 Unlock Premium Picks / Otključaj premium predikciju
-                                </Button>
-                              </div>
-                            </CardContent>
-                          </Card>
-                      );
-                    })}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1.5 md:gap-2">
+                    {featuredPredictions.filter(p => getPredictionTier(p) === "premium").map((prediction) => (
+                      <div key={`teaser-prem-${prediction.id}`} className="min-w-0 w-full">
+                        <AIPredictionCard
+                          prediction={prediction}
+                          overrideTier="premium"
+                          forceLocked
+                          isFavorite={isFavorite(prediction.match_id)}
+                          isSavingFavorite={isSaving(prediction.match_id)}
+                          onToggleFavorite={(matchId) => toggleFavorite(matchId, navigate)}
+                          onGoPremium={() => navigate("/get-premium")}
+                          teamMatches={fixturesForLogos}
+                        />
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}

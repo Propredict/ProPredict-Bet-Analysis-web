@@ -5,6 +5,7 @@
 - [ ] Diagnose and correct Nations League fixture priority across AI Predictions and Top 10 without inventing matches.
 
 ## Done
+- [x] Match locked Premium AI cards to Free card layout with blurred predictions; verified all 30 cards, tabs and Premium CTA on mobile/desktop web; signed-in Android check unavailable.
 - [x] Remove AI Predictions feature chips while keeping the 18+ notice and remove Android annual purchase option; monthly native purchase test passes, signed-in Android browser check unavailable.
 - [x] Combine Pro and Premium AI Predictions into one Premium Tips tab on web and Android without changing engine allocation or percentages.
 - [x] Web: guests/Free users see all 15 Pro and 15 Premium AI prediction cards (match names, locked picks); Android app keeps mandatory sign-in
