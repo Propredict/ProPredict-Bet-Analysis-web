@@ -319,7 +319,7 @@ function TestimonialsSlider() {
 }
 
 export default function GetPremium() {
-  const [billingPeriod, setBillingPeriod] = useState<"monthly" | "annual">("monthly");
+  const billingPeriod = "monthly" as const;
   const [isLoading, setIsLoading] = useState(false);
   const { plan: currentPlan, subscriptionSource, isAuthenticated, refetch: refetchPlan } = useUserPlan();
   const { isAndroidApp } = usePlatform();
@@ -329,8 +329,8 @@ export default function GetPremium() {
   const isStripeSubOnAndroid = isAndroidApp && subscriptionSource === "stripe" && currentPlan !== "free";
   const isGoogleSubOnWeb = !isAndroidApp && subscriptionSource === "google_play" && currentPlan !== "free";
 
-  // Both Android and Web now support monthly/annual toggle
-  const currentPlans = isAndroidApp ? androidPlans[billingPeriod] : webPlans.monthly;
+  // New purchases offer monthly only on both platforms; existing subscriptions are unchanged.
+  const currentPlans = isAndroidApp ? androidPlans.monthly : webPlans.monthly;
 
   // Listen for RevenueCat purchase success on Android
   useEffect(() => {
@@ -555,35 +555,6 @@ export default function GetPremium() {
             </Button>
           )}
         </div>
-      )}
-
-      {/* Billing Toggle - Android only (web sells monthly only) */}
-      {isAndroidApp && (
-      <div className="flex justify-center">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-card border border-border shadow-sm">
-          <button
-            onClick={() => setBillingPeriod("monthly")}
-            className={`px-5 py-2 text-xs font-semibold rounded-full transition-all ${
-              billingPeriod === "monthly"
-                ? "bg-primary text-primary-foreground shadow"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Monthly / Mesečno
-          </button>
-          <button
-            onClick={() => setBillingPeriod("annual")}
-            className={`px-5 py-2 text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 ${
-              billingPeriod === "annual"
-                ? "bg-primary text-primary-foreground shadow"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Annual / Godišnje
-            <Badge className="bg-primary/15 text-primary border-0 text-[9px] px-1.5">Save 33%</Badge>
-          </button>
-        </div>
-      </div>
       )}
 
       {/* Pricing Cards — Premium only */}

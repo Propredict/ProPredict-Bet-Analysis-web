@@ -1,4 +1,4 @@
-import { BarChart3, BrainCircuit, CalendarDays, Layers, ShieldCheck } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import heroAsset from "@/assets/ai-hero-banner.jpg.asset.json";
 import { cn } from "@/lib/utils";
 
@@ -55,16 +55,8 @@ export function AIHeroBanner({ day, onDayChange }: AIHeroBannerProps) {
           </div>
         </div>
 
-        {/* Feature chips */}
-        <div className="mt-4 grid grid-cols-2 gap-2 md:mt-5 md:grid-cols-4 md:gap-3">
-          <Chip icon={<BarChart3 className="h-4 w-4" />} title="100+ Matches Daily" sub="Across top leagues" />
-          <Chip icon={<BrainCircuit className="h-4 w-4" />} title="AI Analysis" sub="Data driven insights" />
-          <Chip icon={<Layers className="h-4 w-4" />} title="Multiple Markets" sub="1X2, Goals, BTTS, DC" />
-          <Chip icon={<ShieldCheck className="h-4 w-4" />} title="Higher Confidence" sub="Smarter predictions" />
-        </div>
+        <p className="mt-3 text-right text-[9px] text-primary-foreground/60">18+ · Play responsibly</p>
       </div>
-
-      <span className="absolute bottom-2 right-3 text-[9px] text-white/60">18+ · Play responsibly</span>
     </div>
   );
 }
@@ -90,18 +82,6 @@ function DayPill({
     >
       {children}
     </button>
-  );
-}
-
-function Chip({ icon, title, sub }: { icon: React.ReactNode; title: string; sub: string }) {
-  return (
-    <div className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-sidebar/60 px-3 py-2.5 backdrop-blur-sm">
-      <div className="rounded-lg bg-primary/25 p-1.5 text-accent shrink-0">{icon}</div>
-      <div className="min-w-0 leading-tight">
-        <p className="truncate text-[11px] font-bold text-white md:text-xs">{title}</p>
-        <p className="truncate text-[9px] text-white/60 md:text-[10px]">{sub}</p>
-      </div>
-    </div>
   );
 }
 

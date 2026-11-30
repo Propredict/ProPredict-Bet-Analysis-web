@@ -7,3 +7,4 @@
 - Edge functions with verify_jwt=false must check the caller in code: admin-only modes of generate-ai-predictions need service-role key or admin JWT; email functions send only to the signed-in caller's own address (security report 2026-11).
 
 - AI Predictions groups engine Pro and Premium allocations through premiumDisplayTier for the single Premium display/access tier; keep engine assignment and probabilities unchanged so presentation changes never regenerate picks.
+- GetPremium uses a fixed monthly purchase period on web and Android, without altering legacy product mappings or subscription restoration, so hidden annual offers cannot be selected by page state.
