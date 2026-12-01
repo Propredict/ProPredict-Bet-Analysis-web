@@ -372,6 +372,29 @@
 }
 
 /* Move Cookiebot widget icon to bottom-right, smaller, above bottom nav */
+.android-safe-dialog-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Avoid transformed fixed layers in Android WebView: they can paint as a line. */
+.android-safe-dialog-content {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  flex-shrink: 0;
+  pointer-events: auto;
+  max-height: 95vh;
+  max-height: 95dvh;
+}
+
 #CookiebotWidget {
   left: auto !important;
   right: 8px !important;

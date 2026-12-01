@@ -10,3 +10,4 @@
 - GetPremium uses a fixed monthly purchase period on web and Android, without altering legacy product mappings or subscription restoration, so hidden annual offers cannot be selected by page state.
 
 - Locked Premium cards and inline Free-section Premium examples on AI Predictions reuse AIPredictionCard with a real stored Premium prediction, a Premium override and forced lock so layouts stay consistent without changing access or inventing example probabilities.
+- DashboardTipsPopup opts into DialogContent's Android-only flex-centered layout without transforms; this avoids collapsed WebView compositing while preserving web layout and Radix focus/dismiss behavior.
