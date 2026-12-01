@@ -25,6 +25,7 @@ export type Database = {
           match_id: string
           result: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -113,6 +114,7 @@ export type Database = {
           xg_source: string | null
           xg_total: number | null
         }
+        ComputedFields: never
         Insert: {
           analysis?: string | null
           away_team: string
@@ -303,6 +305,7 @@ export type Database = {
           xg_source: string | null
           xg_total: number | null
         }
+        ComputedFields: never
         Insert: {
           analysis?: string | null
           away_team?: string | null
@@ -428,6 +431,7 @@ export type Database = {
           stars: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           feedback?: string | null
@@ -457,6 +461,7 @@ export type Database = {
           type: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -489,6 +494,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -532,6 +538,7 @@ export type Database = {
           season_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -556,6 +563,7 @@ export type Database = {
           season_key: string
           starts_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           ends_at: string
@@ -584,6 +592,7 @@ export type Database = {
           user_id: string
           wins: number
         }
+        ComputedFields: never
         Insert: {
           current_streak?: number
           id?: string
@@ -632,6 +641,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           content: string
@@ -659,6 +669,7 @@ export type Database = {
           jobname: string | null
           schedule: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           captured_at?: string | null
@@ -686,6 +697,7 @@ export type Database = {
           streak_day: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           claim_date?: string
           created_at?: string | null
@@ -715,6 +727,7 @@ export type Database = {
           unlock_date: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -748,6 +761,7 @@ export type Database = {
           user_id: string | null
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           clicked_at?: string | null
           created_at?: string
@@ -787,6 +801,7 @@ export type Database = {
           template_name: string
           variant_label: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -812,6 +827,7 @@ export type Database = {
           match_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -836,6 +852,7 @@ export type Database = {
           match_id: string
           minute: number | null
         }
+        ComputedFields: never
         Insert: {
           away_score?: number
           created_at?: string
@@ -866,6 +883,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -894,6 +912,7 @@ export type Database = {
           reason: string | null
           reporter_id: string
         }
+        ComputedFields: never
         Insert: {
           comment_id: string
           created_at?: string
@@ -931,6 +950,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -982,6 +1002,7 @@ export type Database = {
           tactical_notes: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           away_form?: string | null
           away_team: string
@@ -1039,6 +1060,7 @@ export type Database = {
           match_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           away_score?: number | null
           home_score?: number | null
@@ -1063,6 +1085,7 @@ export type Database = {
           type: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1098,6 +1121,7 @@ export type Database = {
           match_id: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           bookmakers_count?: number
           captured_at?: string
@@ -1141,6 +1165,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -1176,6 +1201,7 @@ export type Database = {
           source: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string | null
@@ -1205,6 +1231,7 @@ export type Database = {
           sender_id: string
           sender_role: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_user_id: string
@@ -1241,6 +1268,7 @@ export type Database = {
           sort_order: number | null
           ticket_id: string
         }
+        ComputedFields: never
         Insert: {
           away_team?: string | null
           created_at?: string
@@ -1301,6 +1329,7 @@ export type Database = {
           total_odds: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_analysis?: string | null
           category?: string | null
@@ -1359,6 +1388,7 @@ export type Database = {
           tip_date: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_prediction?: string | null
           away_team: string
@@ -1414,6 +1444,7 @@ export type Database = {
           league: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1435,6 +1466,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1461,6 +1493,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -1494,6 +1527,7 @@ export type Database = {
           unlocked_date: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_id: string
           content_type: string
@@ -1520,6 +1554,7 @@ export type Database = {
           platform: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1546,6 +1581,7 @@ export type Database = {
           season_key: string | null
           starts_at: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ai_accuracy_by_league: {
@@ -1555,6 +1591,7 @@ export type Database = {
           resolved_count: number | null
           won_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ai_accuracy_by_market: {
@@ -1564,6 +1601,7 @@ export type Database = {
           resolved_count: number | null
           won_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ai_prediction_leagues: {
@@ -1571,6 +1609,7 @@ export type Database = {
           league: string | null
           matches_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ai_prediction_stats: {
@@ -1579,6 +1618,7 @@ export type Database = {
           pending: number | null
           won: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ai_predictions_public: {
@@ -1610,6 +1650,7 @@ export type Database = {
           risk_level: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           analysis?: never
           away_team?: string | null
@@ -1695,6 +1736,7 @@ export type Database = {
           risk_level: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           analysis?: string | null
           away_team?: string | null
@@ -1758,6 +1800,7 @@ export type Database = {
           status: Database["public"]["Enums"]["content_status"] | null
           tier: Database["public"]["Enums"]["content_tier"] | null
         }
+        ComputedFields: never
         Relationships: []
       }
       stats_by_tier: {
@@ -1765,12 +1808,14 @@ export type Database = {
           accuracy: number | null
           tier: Database["public"]["Enums"]["content_tier"] | null
         }
+        ComputedFields: never
         Relationships: []
       }
       stats_global: {
         Row: {
           win_rate: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       ticket_accuracy_by_tier: {
@@ -1778,6 +1823,7 @@ export type Database = {
           accuracy: number | null
           tier: Database["public"]["Enums"]["content_tier"] | null
         }
+        ComputedFields: never
         Relationships: []
       }
       tickets_public: {
@@ -1796,6 +1842,7 @@ export type Database = {
           total_odds: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_analysis?: never
           category?: string | null
@@ -1833,6 +1880,7 @@ export type Database = {
           accuracy: number | null
           tier: Database["public"]["Enums"]["content_tier"] | null
         }
+        ComputedFields: never
         Relationships: []
       }
       tip_count_by_tier: {
@@ -1840,6 +1888,7 @@ export type Database = {
           tier: Database["public"]["Enums"]["content_tier"] | null
           total: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       tips_public: {
@@ -1861,6 +1910,7 @@ export type Database = {
           tip_date: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_prediction?: never
           away_team?: string | null
@@ -1901,10 +1951,19 @@ export type Database = {
       }
     }
     Functions: {
-      claim_daily_reward: { Args: never; Returns: Json }
-      create_monthly_arena_season: { Args: never; Returns: undefined }
-      ensure_arena_user_stats: { Args: never; Returns: undefined }
-      get_daily_reward_status: { Args: never; Returns: Json }
+      claim_daily_reward: { Args: Record<PropertyKey, never>; Returns: Json }
+      create_monthly_arena_season: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      ensure_arena_user_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      get_daily_reward_status: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
