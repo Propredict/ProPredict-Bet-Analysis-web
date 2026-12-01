@@ -194,6 +194,10 @@ const Index = () => {
           <BettingTickets />
         </Suspense>
 
+        <Suspense fallback={<LazyFallback />}>
+          <DashboardAIPredictions />
+        </Suspense>
+
         {/* Live Scores + League Standings side by side */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
           <Suspense fallback={<LazyFallback />}>
@@ -223,10 +227,6 @@ const Index = () => {
         <RateAppCard onRate={() => window.dispatchEvent(new Event("propredict:open-rate-popup"))} />
 
         {/* Daily Reward Widget */}
-
-        <Suspense fallback={<LazyFallback />}>
-          <DashboardAIPredictions />
-        </Suspense>
 
         {isAdmin && (
           <Suspense fallback={<LazyFallback />}>
