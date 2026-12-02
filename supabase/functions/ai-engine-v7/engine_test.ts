@@ -150,3 +150,12 @@ Deno.test("allocate: unused Premium slots roll down to Pro", () => {
   const a = allocate(pool as PoolItem[]);
   assertEquals(a.premium.length, 0); assertEquals(a.free.length, 3); assertEquals(a.pro.length, 22);
 });
+
+Deno.test("strong market favourite pulls a near-even model toward the favourite", () => {
+  const even = { bookmakers: 9, home: 2.7, draw: 3.4, away: 2.7 };
+  const fav = { bookmakers: 9, home: 3.8, draw: 3.62, away: 1.95 };
+  const a = runEngine(base({ odds: even })).markets;
+  const b = runEngine(base({ odds: fav })).markets;
+  assert(b["2"] > b["1"], "away favourite must lead");
+  assert(b["2"] - a["2"] > 8, "large disagreement must move away win clearly");
+});

@@ -323,7 +323,15 @@ export function runEngine(f: FixtureInput): EngineResult {
   if (f.odds && f.odds.bookmakers > 0) {
     const ml = marketLambdas(impliedFromOdds(f.odds));
     if (ml) {
-      const w = Math.min(0.35, 0.1 + 0.05 * f.odds.bookmakers);
+      let w = Math.min(0.35, 0.1 + 0.05 * f.odds.bookmakers);
+      // Strong winner disagreement with a solid market (>=3 bookmakers, >=10 pts on 1 or 2):
+      // trust the market more, up to 60%, so the model cannot flip a clear favourite.
+      const imp = impliedFromOdds(f.odds);
+      if (f.odds.bookmakers >= 3 && imp["1"] !== undefined && imp["2"] !== undefined) {
+        const mm = marketsFromGrid(scoreGrid(lh, la));
+        const d = Math.max(Math.abs(mm["1"] - imp["1"]), Math.abs(mm["2"] - imp["2"]));
+        if (d >= 0.10) w = Math.max(w, Math.min(0.6, 0.35 + (d - 0.10) * 2.5));
+      }
       lh = Math.exp((1 - w) * Math.log(lh) + w * Math.log(ml.lh));
       la = Math.exp((1 - w) * Math.log(la) + w * Math.log(ml.la));
     }

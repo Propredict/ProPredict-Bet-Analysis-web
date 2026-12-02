@@ -12,3 +12,5 @@
 - Locked Premium cards and inline Free-section Premium examples on AI Predictions reuse AIPredictionCard with a real stored Premium prediction, a Premium override and forced lock so layouts stay consistent without changing access or inventing example probabilities.
 - DashboardTipsPopup opts into DialogContent's Android-only flex-centered layout without transforms; this avoids collapsed WebView compositing while preserving web layout and Radix focus/dismiss behavior.
 - Dashboard AI predictions reuse AIPredictionCard, assignTiers and premiumDisplayTier for all allocated Free/Premium picks above Live Scores; shared hooks preserve stored probabilities and access checks instead of maintaining separate dashboard pick labels or locks.
+
+- V7 odds calibration: weight is up to 35% by bookmaker count, raised to max 60% when >=3 bookmakers disagree with the model by >=10 pts on home/away win — so the model cannot flip a clear market favourite.
