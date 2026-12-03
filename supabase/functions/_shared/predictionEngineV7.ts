@@ -300,6 +300,26 @@ function predictedScoreFor(g: number[][], market: string): string {
   return best.s;
 }
 
+// Correct-score display order: when >=3 bookmakers see a clear favourite (implied win
+// prob >=10 pts above the other side), keep the likeliest draw and fill the rest with the
+// favourite's likeliest scores; probabilities are untouched, only which ones are listed.
+export function favouriteAwareScores(
+  scores: { score: string; p: number }[], odds: FixtureInput["odds"],
+): { score: string; p: number }[] {
+  const top = scores.slice(0, 5);
+  if (!odds || odds.bookmakers < 3) return top;
+  const imp = impliedFromOdds(odds);
+  if (imp["1"] === undefined || imp["2"] === undefined) return top;
+  const side = imp["1"] - imp["2"] >= 0.10 ? "home" : imp["2"] - imp["1"] >= 0.10 ? "away" : null;
+  if (!side) return top;
+  const parse = (s: string) => s.split("-").map(Number);
+  const draw = scores.find((x) => { const [h, a] = parse(x.score); return h === a; });
+  const favs = scores.filter((x) => { const [h, a] = parse(x.score); return side === "home" ? h > a : a > h; });
+  const out = [...(draw ? [draw] : []), ...favs].slice(0, 3);
+  for (const x of scores) { if (out.length >= 5) break; if (!out.includes(x)) out.push(x); }
+  return out;
+}
+
 // ---------------- Engine ----------------
 export function runEngine(f: FixtureInput): EngineResult {
   const q = dataQuality(f);
@@ -323,15 +343,7 @@ export function runEngine(f: FixtureInput): EngineResult {
   if (f.odds && f.odds.bookmakers > 0) {
     const ml = marketLambdas(impliedFromOdds(f.odds));
     if (ml) {
-      let w = Math.min(0.35, 0.1 + 0.05 * f.odds.bookmakers);
-      // Strong winner disagreement with a solid market (>=3 bookmakers, >=10 pts on 1 or 2):
-      // trust the market more, up to 60%, so the model cannot flip a clear favourite.
-      const imp = impliedFromOdds(f.odds);
-      if (f.odds.bookmakers >= 3 && imp["1"] !== undefined && imp["2"] !== undefined) {
-        const mm = marketsFromGrid(scoreGrid(lh, la));
-        const d = Math.max(Math.abs(mm["1"] - imp["1"]), Math.abs(mm["2"] - imp["2"]));
-        if (d >= 0.10) w = Math.max(w, Math.min(0.6, 0.35 + (d - 0.10) * 2.5));
-      }
+      const w = Math.min(0.35, 0.1 + 0.05 * f.odds.bookmakers);
       lh = Math.exp((1 - w) * Math.log(lh) + w * Math.log(ml.lh));
       la = Math.exp((1 - w) * Math.log(la) + w * Math.log(ml.la));
     }
@@ -351,6 +363,7 @@ export function runEngine(f: FixtureInput): EngineResult {
   const scores: { score: string; p: number }[] = [];
   for (let h = 0; h <= 6; h++) for (let a = 0; a <= 6; a++) scores.push({ score: `${h}-${a}`, p: r1(g[h][a]) });
   scores.sort((a, b) => b.p - a.p);
+  const shownScores = favouriteAwareScores(scores, f.odds);
 
   const ranked = rankMarkets(m);
   // Eligible = probability >= 65. Never rejected for being Over 1.5 / Under 3.5.
@@ -371,7 +384,7 @@ export function runEngine(f: FixtureInput): EngineResult {
     xg_home: Math.round(lh * 100) / 100,
     xg_away: Math.round(la * 100) / 100,
     markets, combos,
-    correct_scores: scores.slice(0, 5),
+    correct_scores: shownScores,
     main_market: main,
     main_probability: mainP,
     confidence: mainConf,

@@ -151,11 +151,15 @@ Deno.test("allocate: unused Premium slots roll down to Pro", () => {
   assertEquals(a.premium.length, 0); assertEquals(a.free.length, 3); assertEquals(a.pro.length, 22);
 });
 
-Deno.test("strong market favourite pulls a near-even model toward the favourite", () => {
-  const even = { bookmakers: 9, home: 2.7, draw: 3.4, away: 2.7 };
+Deno.test("clear away favourite: correct scores keep the draw and list away wins, not 1-0", () => {
   const fav = { bookmakers: 9, home: 3.8, draw: 3.62, away: 1.95 };
-  const a = runEngine(base({ odds: even })).markets;
-  const b = runEngine(base({ odds: fav })).markets;
-  assert(b["2"] > b["1"], "away favourite must lead");
-  assert(b["2"] - a["2"] > 8, "large disagreement must move away win clearly");
+  const cs = runEngine(base({ odds: fav })).correct_scores.slice(0, 3).map((x) => x.score.split("-").map(Number));
+  assert(cs[0][0] === cs[0][1], "first is a draw");
+  assert(cs[1][1] > cs[1][0] && cs[2][1] > cs[2][0], "next two are away wins");
+});
+
+Deno.test("even market: correct scores stay in pure probability order", () => {
+  const r = runEngine(base({ odds: { bookmakers: 9, home: 2.7, draw: 3.4, away: 2.7 } }));
+  const ps = r.correct_scores.map((x) => x.p);
+  assertEquals(ps, [...ps].sort((a, b) => b - a));
 });

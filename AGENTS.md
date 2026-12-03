@@ -13,4 +13,4 @@
 - DashboardTipsPopup opts into DialogContent's Android-only flex-centered layout without transforms; this avoids collapsed WebView compositing while preserving web layout and Radix focus/dismiss behavior.
 - Dashboard AI predictions reuse AIPredictionCard, assignTiers and premiumDisplayTier for all allocated Free/Premium picks above Live Scores; shared hooks preserve stored probabilities and access checks instead of maintaining separate dashboard pick labels or locks.
 
-- V7 odds calibration: weight is up to 35% by bookmaker count, raised to max 60% when >=3 bookmakers disagree with the model by >=10 pts on home/away win — so the model cannot flip a clear market favourite.
+- V7 odds calibration weight is up to 35% by bookmaker count (no disagreement boost — user chose to keep model 1X2 independent). When >=3 bookmakers see a clear favourite (>=10 pts), correct_scores list the likeliest draw then the favourite's scores; probabilities unchanged.
