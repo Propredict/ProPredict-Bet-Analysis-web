@@ -47,10 +47,10 @@ export function DashboardAIPredictions() {
         <Input aria-label="Search prediction teams" placeholder="Search teams..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9" />
       </div>
       <Tabs value={filter} onValueChange={value => setFilter(value as Filter)}>
-        <TabsList className="grid h-auto w-full grid-cols-3 gap-1 bg-transparent p-0 sm:max-w-lg">
-          <TabsTrigger value="all" className="min-h-10 whitespace-normal px-2">All ({groups.free.length + groups.premium.length})</TabsTrigger>
-          <TabsTrigger value="free" className="min-h-10 gap-1 whitespace-normal px-2"><Gift className="h-4 w-4 shrink-0" /> Free ({groups.free.length})</TabsTrigger>
-          <TabsTrigger value="premium" className="min-h-10 gap-1 whitespace-normal px-2"><Crown className="h-4 w-4 shrink-0" /> Premium Tips ({groups.premium.length})</TabsTrigger>
+        <TabsList className="grid h-auto w-full grid-cols-3 gap-1 rounded-xl border border-border bg-muted p-1 sm:max-w-lg">
+          <TabsTrigger value="all" className="min-h-10 rounded-lg text-sm font-semibold text-slate-700 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm whitespace-normal px-2">All ({groups.free.length + groups.premium.length})</TabsTrigger>
+          <TabsTrigger value="free" className="min-h-10 rounded-lg text-sm font-semibold text-slate-700 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm gap-1 whitespace-normal px-2"><Gift className="h-4 w-4 shrink-0" /> Free ({groups.free.length})</TabsTrigger>
+          <TabsTrigger value="premium" className="min-h-10 rounded-lg text-sm font-semibold text-slate-700 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm gap-1 whitespace-normal px-2"><Crown className="h-4 w-4 shrink-0" /> Premium ({groups.premium.length})</TabsTrigger>
         </TabsList>
       </Tabs>
       {loading ? (
