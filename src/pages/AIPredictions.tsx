@@ -233,6 +233,10 @@ export default function AIPredictions() {
   // Sort function
   const sortPredictions = (preds: typeof predictions) => {
     return [...preds].sort((a, b) => {
+      // Admin-marked WON picks always float to the top.
+      const aw = a.result_status === "won" ? 1 : 0;
+      const bw = b.result_status === "won" ? 1 : 0;
+      if (aw !== bw) return bw - aw;
       switch (sortBy) {
         case "confidence": {
           // Sort by displayed % (max of confidence and best market probability)

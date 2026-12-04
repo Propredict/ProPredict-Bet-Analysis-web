@@ -1,5 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -107,6 +110,19 @@ const AIPredictionCardInner = ({
   const [isAnalysisOpen, setIsAnalysisOpen] = useState(false);
   const { getUnlockMethod, canAccess } = useUserPlan();
   const { isAndroidApp } = usePlatform();
+  const queryClient = useQueryClient();
+  const [marking, setMarking] = useState(false);
+  const isWon = prediction.result_status === "won";
+  const toggleWon = async () => {
+    setMarking(true);
+    const { error } = await supabase.functions.invoke("admin-mark-prediction", {
+      body: { id: prediction.id, status: isWon ? "pending" : "won" },
+    });
+    setMarking(false);
+    if (error) { toast.error("Could not update prediction"); return; }
+    toast.success(isWon ? "WON removed" : "Marked as WON");
+    queryClient.invalidateQueries({ queryKey: ["ai-predictions"] });
+  };
 
   // Not-yet-analysed rows (placeholder probabilities, "Pending regeneration…")
   // must NEVER be shown as a finished prediction — for ANY league. Until the
@@ -208,6 +224,15 @@ const AIPredictionCardInner = ({
             <span className="whitespace-nowrap font-semibold">{formatTime(prediction.match_time)}</span>
           </div>
           <div className="flex items-center gap-0.5 md:gap-1">
+            {isWon && (
+              <Badge className="bg-green-600 text-white border-0 text-[9px] md:text-[10px] px-2 py-0.5 rounded-full font-extrabold">WON</Badge>
+            )}
+            {isAdmin && (
+              <Button variant="outline" size="sm" disabled={marking} onClick={toggleWon}
+                className="h-5 md:h-6 px-1.5 text-[9px] md:text-[10px] font-bold">
+                {marking ? <Loader2 className="h-3 w-3 animate-spin" /> : isWon ? "Undo WON" : "Mark WON"}
+              </Button>
+            )}
             <Button
               variant="ghost"
               size="icon"
