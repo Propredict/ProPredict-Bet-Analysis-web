@@ -225,7 +225,7 @@ const AIPredictionCardInner = ({
           </div>
           <div className="flex items-center gap-0.5 md:gap-1">
             {isWon && (
-              <Badge className="bg-green-600 text-white border-0 text-[9px] md:text-[10px] px-2 py-0.5 rounded-full font-extrabold">WON</Badge>
+              <Badge className="bg-green-600 text-white border-2 border-green-700 text-xs md:text-sm px-3 py-1 rounded-md font-extrabold tracking-wide shadow-md shadow-green-600/40">✓ WON</Badge>
             )}
             {isAdmin && (
               <Button variant="outline" size="sm" disabled={marking} onClick={toggleWon}
