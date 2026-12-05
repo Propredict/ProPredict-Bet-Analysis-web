@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Brain, Crown, Gift, Loader2, Search, ArrowRight } from "lucide-react";
+import { Brain, Crown, Gift, Loader2, Search, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -12,6 +12,7 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { useUnlockHandler } from "@/hooks/useUnlockHandler";
 import { assignTiers } from "@/components/ai-predictions/utils/tierAssignment";
 import { premiumDisplayTier } from "@/components/ai-predictions/utils/premiumDisplayTier";
+import { partitionWonPredictions } from "@/components/ai-predictions/utils/wonPredictions";
 
 type Filter = "all" | "free" | "premium";
 
@@ -31,6 +32,31 @@ export function DashboardAIPredictions() {
     return { free, premium };
   }, [predictions, tierMap]);
   const query = search.trim().toLowerCase();
+  const matchesSearch = (prediction: typeof predictions[number]) =>
+    `${prediction.home_team} ${prediction.away_team}`.toLowerCase().includes(query);
+  const filteredPredictions = filter === "all"
+    ? [...groups.free, ...groups.premium]
+    : groups[filter];
+  const { won: wonPredictions } = partitionWonPredictions(filteredPredictions.filter(matchesSearch));
+
+  const renderPrediction = (prediction: typeof predictions[number], tier: "free" | "premium") => (
+    <div key={prediction.id} className="min-w-0" data-dashboard-prediction={tier}>
+      <AIPredictionCard
+        prediction={prediction}
+        overrideTier={tier}
+        isAdmin={isAdmin}
+        isPremiumUser={plan === "premium"}
+        isProUser={plan === "basic"}
+        isFavorite={isFavorite(prediction.match_id)}
+        isSavingFavorite={isSaving(prediction.match_id)}
+        onToggleFavorite={matchId => toggleFavorite(matchId, navigate)}
+        onGoPremium={() => navigate("/get-premium")}
+        onUnlockClick={handleUnlock}
+        isUnlocking={unlockingId === prediction.id}
+        teamMatches={matches}
+      />
+    </div>
+  );
 
   return (
     <section aria-label="Today's Predictions" className="min-w-0 space-y-4">
@@ -55,10 +81,30 @@ export function DashboardAIPredictions() {
       </Tabs>
       {loading ? (
         <div className="flex justify-center py-8"><Loader2 aria-label="Loading predictions" className="h-5 w-5 animate-spin text-primary" /></div>
-      ) : (["free", "premium"] as const).map(tier => {
-        if (filter !== "all" && filter !== tier) return null;
-        const visible = groups[tier].filter(p => `${p.home_team} ${p.away_team}`.toLowerCase().includes(query));
-        if (!visible.length) return null;
+      ) : (
+        <>
+          {wonPredictions.length > 0 && (
+            <div className="space-y-3" aria-label="WON predictions">
+              <div className="flex items-center gap-3 py-2">
+                <div className="h-px flex-1 bg-success/40" />
+                <h3 className="flex items-center gap-2 font-bold text-success">
+                  <CheckCircle2 className="h-5 w-5" />
+                  WON Predictions ({wonPredictions.length})
+                </h3>
+                <div className="h-px flex-1 bg-success/40" />
+              </div>
+              <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
+                {wonPredictions.map(prediction => {
+                  const tier = premiumDisplayTier(tierMap.get(prediction.id));
+                  return tier ? renderPrediction(prediction, tier) : null;
+                })}
+              </div>
+            </div>
+          )}
+          {(["free", "premium"] as const).map(tier => {
+            if (filter !== "all" && filter !== tier) return null;
+            const { others: visible } = partitionWonPredictions(groups[tier].filter(matchesSearch));
+            if (!visible.length) return null;
         return (
           <div key={tier} className="space-y-3">
             <div className="flex items-center gap-3 py-2">
@@ -70,28 +116,13 @@ export function DashboardAIPredictions() {
               <div className="h-px flex-1 bg-border" />
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
-              {visible.map(prediction => (
-                <div key={prediction.id} className="min-w-0" data-dashboard-prediction={tier}>
-                  <AIPredictionCard
-                    prediction={prediction}
-                    overrideTier={tier}
-                    isAdmin={isAdmin}
-                    isPremiumUser={plan === "premium"}
-                    isProUser={plan === "basic"}
-                    isFavorite={isFavorite(prediction.match_id)}
-                    isSavingFavorite={isSaving(prediction.match_id)}
-                    onToggleFavorite={matchId => toggleFavorite(matchId, navigate)}
-                    onGoPremium={() => navigate("/get-premium")}
-                    onUnlockClick={handleUnlock}
-                    isUnlocking={unlockingId === prediction.id}
-                    teamMatches={matches}
-                  />
-                </div>
-              ))}
+              {visible.map(prediction => renderPrediction(prediction, tier))}
             </div>
           </div>
-        );
-      })}
+            );
+          })}
+        </>
+      )}
       {!loading && ![...groups.free, ...groups.premium].some(p => `${p.home_team} ${p.away_team}`.toLowerCase().includes(query)) && (
         <p className="py-6 text-center text-muted-foreground">{query ? "No matches found" : "No AI predictions available today"}</p>
       )}
