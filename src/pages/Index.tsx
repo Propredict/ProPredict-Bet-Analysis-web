@@ -10,6 +10,7 @@ import { useAndroidInterstitial } from "@/hooks/useAndroidInterstitial";
 import { getIsAndroidApp } from "@/hooks/usePlatform";
 import { DashboardTipsPopup } from "@/components/dashboard/DashboardTipsPopup";
 import { SupportButton } from "@/components/SupportButton";
+import { GuestLoginCta } from "@/components/GuestLoginCta";
 
 // Lightweight components – eager
 import { GuestBanner } from "@/components/GuestBanner";
@@ -184,6 +185,9 @@ const Index = () => {
             ))}
           </div>
         </div>
+
+        {/* Guest prompt – sign in / register to see all predictions */}
+        <GuestLoginCta className="mt-4" />
 
         {/* Buy Me a Coffee support button – below hero banner */}
         <SupportButton />

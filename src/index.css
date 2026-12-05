@@ -311,6 +311,23 @@
     transform: translateY(0);
   }
 
+  /* Login / register pill – same shape as .btn-beer, blue and clearly sign-in */
+  .btn-login {
+    background: linear-gradient(135deg, hsl(199 100% 55%), hsl(212 100% 42%));
+    color: hsl(0 0% 100%);
+    border: 1px solid hsl(202 100% 62% / 0.6);
+    box-shadow: 0 6px 22px -9px hsl(199 100% 45% / 0.75);
+  }
+
+  .btn-login:hover {
+    box-shadow: 0 10px 30px -9px hsl(199 100% 45% / 0.95);
+    transform: translateY(-1px);
+  }
+
+  .btn-login:active {
+    transform: translateY(0);
+  }
+
   /* Soft shadows for depth */
   .shadow-soft {
     box-shadow: 0 4px 20px -4px hsl(var(--background) / 0.8);
