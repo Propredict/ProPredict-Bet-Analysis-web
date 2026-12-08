@@ -370,7 +370,7 @@ export function MainMarketTab({ prediction, hasAccess, displayTier = "free", hid
               : (h >= d && h >= a) ? "home"
               : (a >= d && a >= h) ? "away"
               : "draw";
-            const isSelected = predictedOutcome === item.outcome;
+            const isSelected = hasAccess && predictedOutcome === item.outcome;
             const isEvenDraw = isSelected && isEven;
             const fairOdds = displayPct > 0 ? (100 / displayPct).toFixed(2) : "—";
 
