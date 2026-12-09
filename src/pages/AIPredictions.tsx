@@ -1,3 +1,4 @@
+import { isAdminWon } from "@/components/ai-predictions/utils/wonPredictions";
 import React, { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -234,8 +235,8 @@ export default function AIPredictions() {
   const sortPredictions = (preds: typeof predictions) => {
     return [...preds].sort((a, b) => {
       // Admin-marked WON picks always float to the top.
-      const aw = a.result_status === "won" ? 1 : 0;
-      const bw = b.result_status === "won" ? 1 : 0;
+      const aw = isAdminWon(a) ? 1 : 0;
+      const bw = isAdminWon(b) ? 1 : 0;
       if (aw !== bw) return bw - aw;
       switch (sortBy) {
         case "confidence": {

@@ -17,7 +17,12 @@ Deno.serve(async (req) => {
   if (isAdmin !== true) return json({ error: "Forbidden" }, 403);
   const parsed = Body.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
-  const { error } = await admin.from("ai_predictions").update({ result_status: parsed.data.status }).eq("id", parsed.data.id);
+  // WON badge is an admin-only tag in key_factors; the automatic result checker never sets it.
+  const { data: row, error: readErr } = await admin.from("ai_predictions").select("key_factors").eq("id", parsed.data.id).maybeSingle();
+  if (readErr || !row) return json({ error: "Not found" }, 404);
+  const kf = ((row.key_factors as string[] | null) ?? []).filter((t) => t !== "ADMIN_WON");
+  if (parsed.data.status === "won") kf.push("ADMIN_WON");
+  const { error } = await admin.from("ai_predictions").update({ key_factors: kf }).eq("id", parsed.data.id);
   if (error) return json({ error: error.message }, 500);
   return json({ ok: true });
 });

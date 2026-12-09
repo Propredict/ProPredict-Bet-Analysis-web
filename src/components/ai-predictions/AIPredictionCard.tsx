@@ -1,3 +1,4 @@
+import { isAdminWon } from "./utils/wonPredictions";
 import React, { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
@@ -112,7 +113,7 @@ const AIPredictionCardInner = ({
   const { isAndroidApp } = usePlatform();
   const queryClient = useQueryClient();
   const [marking, setMarking] = useState(false);
-  const isWon = prediction.result_status === "won";
+  const isWon = isAdminWon(prediction as any);
   const toggleWon = async () => {
     setMarking(true);
     const { error } = await supabase.functions.invoke("admin-mark-prediction", {
