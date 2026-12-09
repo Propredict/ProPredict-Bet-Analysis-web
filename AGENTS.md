@@ -14,3 +14,4 @@
 - Dashboard AI predictions reuse AIPredictionCard, assignTiers and premiumDisplayTier for all allocated Free/Premium picks above Live Scores; shared hooks preserve stored probabilities and access checks instead of maintaining separate dashboard pick labels or locks.
 
 - V7 odds calibration weight is up to 35% by bookmaker count (no disagreement boost — user chose to keep model 1X2 independent). When >=3 bookmakers see a clear favourite (>=10 pts), correct_scores list the likeliest draw then the favourite's scores; probabilities unchanged.
+- ai_predictions result_status is never written automatically; update-prediction-results only reads/logs. Only admin marks WON (ADMIN_WON tag via admin-mark-prediction).

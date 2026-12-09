@@ -260,11 +260,8 @@ Deno.serve(async (req) => {
           var newStatus = evalResult ? "won" : "lost";
         }
 
-        // Update the prediction
-        const { error: updateError } = await supabase
-          .from("ai_predictions")
-          .update({ result_status: newStatus })
-          .eq("id", prediction.id);
+        // Automatic WON/LOST marking is disabled: only an admin marks results.
+        const updateError = null as null | { message: string };
 
         if (updateError) {
           console.error(`Error updating prediction ${prediction.id}:`, updateError);
