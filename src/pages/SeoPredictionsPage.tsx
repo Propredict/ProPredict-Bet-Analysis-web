@@ -30,13 +30,13 @@ const COPY: Record<SeoPageVariant, PageCopy> = {
       "Today's AI football predictions for top leagues: 1X2, BTTS and Over/Under 2.5 with real probabilities from match data. Updated daily.",
     h1: "Football Predictions Today",
     intro:
-      "Today's AI football predictions from ProPredict. Every pick comes from real match data — expected goals (xG), recent form, home and away records — and only matches with at least 65% probability are published.",
+      "Explore today's football predictions for 1X2, both teams to score and Over/Under 2.5 goals. Compare the teams, league and kick-off time, then read the available pick and its model probability. Free picks are open without signing in; Premium picks stay locked.",
     how:
-      "Our AI analyses each fixture with an expected-goals model and turns it into probabilities for 1X2, both teams to score and Over/Under 2.5. The strongest market becomes the main pick. Nations League and top European leagues come first.",
+      "ProPredict uses expected goals (xG), recent form and home/away data to estimate possible scorelines and outcome probabilities. This page reuses the published picks and probabilities from AI Predictions, with the same Free and Premium access rules. It does not create a separate set of predictions.",
     faq: [
-      { q: "How often are the predictions updated?", a: "Predictions are generated every day for that day's fixtures and refreshed before kick-off when new data arrives." },
-      { q: "Are the predictions free?", a: "The 3 strongest predictions of the day are free for everyone, no sign-in needed. Pro and Premium members see all published picks." },
-      { q: "What does the percentage mean?", a: "It is the AI's probability for that outcome, based on xG, form and home/away data. Higher means the model is more confident." },
+      { q: "How often are the predictions updated?", a: "This page shows today's published predictions. The available matches depend on the fixture schedule and the predictions currently published in AI Predictions." },
+      { q: "Are the predictions free?", a: "Picks labelled Free are open without signing in. Locked picks show the match details, but require the relevant access to reveal the prediction. Open All AI Predictions to browse the Free and Premium sections." },
+      { q: "What does the percentage mean?", a: "It is the model's estimated probability for the displayed outcome, not a guarantee or a measured success rate. A 70% estimate can still be wrong on an individual match." },
     ],
   },
   btts: {
@@ -186,6 +186,11 @@ export default function SeoPredictionsPage({ variant }: { variant: SeoPageVarian
           </p>
           <h1 className="text-2xl font-extrabold leading-tight sm:text-3xl">{copy.h1}</h1>
           <p className="mt-3 text-sm leading-relaxed text-stadium-muted sm:text-base">{copy.intro}</p>
+          {variant === "today" && (
+            <Link to="/ai-predictions" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90">
+              Browse Free & Premium predictions <ChevronRight className="h-4 w-4" />
+            </Link>
+          )}
           <nav aria-label="Other prediction pages" className="mt-4 flex flex-wrap gap-2">
             {otherPages.map((v) => (
               <Link key={v} to={COPY[v].path} className="rounded-full border border-stadium-line bg-stadium-raised px-3 py-1.5 text-xs font-semibold text-stadium-foreground transition-colors hover:border-stadium-blue">
@@ -215,6 +220,11 @@ export default function SeoPredictionsPage({ variant }: { variant: SeoPageVarian
             <Sparkles className="h-5 w-5 text-primary" />
             {loading ? "Loading today's matches…" : `${items.length} ${items.length === 1 ? "match" : "matches"} today`}
           </h2>
+          {variant === "today" && (
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Free picks appear first. Each row shows the league, teams and kick-off time. On locked rows, the prediction stays hidden — select the row to sign in or view access options.
+            </p>
+          )}
 
           {loading ? (
             <div className="space-y-3">
@@ -239,6 +249,29 @@ export default function SeoPredictionsPage({ variant }: { variant: SeoPageVarian
             </div>
           )}
         </section>
+
+        {variant === "today" && (
+          <section aria-labelledby="markets-heading" className="rounded-2xl border border-border bg-card p-5">
+            <h2 id="markets-heading" className="mb-3 text-base font-bold text-foreground">How to read today's football picks</h2>
+            <dl className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <dt className="text-sm font-bold text-primary">1X2: match result</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">1 means a home win, X a draw and 2 an away win. The percentage belongs to the outcome shown, not to every possible result.</dd>
+              </div>
+              <div>
+                <dt className="text-sm font-bold text-primary">BTTS: both teams to score</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">BTTS Yes means both teams score at least once. A 1–1 result qualifies; 3–0 does not.</dd>
+              </div>
+              <div>
+                <dt className="text-sm font-bold text-primary">Over/Under 2.5 goals</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">Over 2.5 means three or more total goals. Under 2.5 means zero, one or two. This is different from both teams scoring.</dd>
+              </div>
+            </dl>
+            <p className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+              A model probability is not a success-rate claim or a guaranteed result. WON badges are added manually by an admin; they do not mean that every prediction with a similar percentage will be correct.
+            </p>
+          </section>
+        )}
 
         {/* How it works */}
         <section className="rounded-2xl border border-border bg-card p-5">

@@ -32,12 +32,12 @@ const PAGES = [
       "Today's AI football predictions for top leagues: 1X2, BTTS and Over/Under 2.5 with real probabilities from match data. Updated daily.",
     h1: "Football Predictions Today",
     intro:
-      "Today's AI football predictions from ProPredict. Every pick comes from real match data — expected goals (xG), recent form, home and away records — and only matches with at least 65% probability are published.",
-    how: "Our AI analyses each fixture with an expected-goals model and turns it into probabilities for 1X2, both teams to score and Over/Under 2.5. The strongest market becomes the main pick. Nations League and top European leagues come first.",
+      "Explore today's football predictions for 1X2, both teams to score and Over/Under 2.5 goals. Compare the teams, league and kick-off time, then read the available pick and its model probability. Free picks are open without signing in; Premium picks stay locked.",
+    how: "ProPredict uses expected goals (xG), recent form and home/away data to estimate possible scorelines and outcome probabilities. This page reuses the published picks and probabilities from AI Predictions, with the same Free and Premium access rules. It does not create a separate set of predictions.",
     faq: [
-      { q: "How often are the predictions updated?", a: "Predictions are generated every day for that day's fixtures and refreshed before kick-off when new data arrives." },
-      { q: "Are the predictions free?", a: "The 3 strongest predictions of the day are free for everyone, no sign-in needed. Pro and Premium members see all published picks." },
-      { q: "What does the percentage mean?", a: "It is the AI's probability for that outcome, based on xG, form and home/away data. Higher means the model is more confident." },
+      { q: "How often are the predictions updated?", a: "This page shows today's published predictions. The available matches depend on the fixture schedule and the predictions currently published in AI Predictions." },
+      { q: "Are the predictions free?", a: "Picks labelled Free are open without signing in. Locked picks show the match details, but require the relevant access to reveal the prediction. Open All AI Predictions to browse the Free and Premium sections." },
+      { q: "What does the percentage mean?", a: "It is the model's estimated probability for the displayed outcome, not a guarantee or a measured success rate. A 70% estimate can still be wrong on an individual match." },
     ],
   },
   {
@@ -100,12 +100,25 @@ const REDIRECTS = {
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function staticBody(page) {
+  const footballGuide = page.path === "/football-predictions-today" ? `
+  <section style="margin:24px 0;color:#c8d6e5;">
+    <h2>How to read today's football picks</h2>
+    <p>Free picks appear first. Each row shows the league, teams and kick-off time. On locked rows, the prediction stays hidden — select the row to sign in or view access options.</p>
+    <h3>1X2: match result</h3>
+    <p>1 means a home win, X a draw and 2 an away win. The percentage belongs to the outcome shown, not to every possible result.</p>
+    <h3>BTTS: both teams to score</h3>
+    <p>BTTS Yes means both teams score at least once. A 1–1 result qualifies; 3–0 does not.</p>
+    <h3>Over/Under 2.5 goals</h3>
+    <p>Over 2.5 means three or more total goals. Under 2.5 means zero, one or two. This is different from both teams scoring.</p>
+    <p>A model probability is not a success-rate claim or a guaranteed result. WON badges are added manually by an admin; they do not mean that every prediction with a similar percentage will be correct.</p>
+  </section>` : "";
   const faqHtml = page.faq
     .map((f) => `<h2 style="font-size:16px;margin:16px 0 4px;color:#e8eef5;">${esc(f.q)}</h2><p style="margin:0;color:#9fb3c8;">${esc(f.a)}</p>`)
     .join("");
   return `<main style="max-width:720px;margin:0 auto;padding:24px 16px;font-family:Figtree,system-ui,sans-serif;background:#062B4F;min-height:100vh;">
   <h1 style="font-size:28px;margin:0 0 12px;color:#ffffff;">${esc(page.h1)}</h1>
   <p style="margin:0 0 12px;color:#c8d6e5;">${esc(page.intro)}</p>
+  ${footballGuide}
   <p style="margin:0 0 8px;color:#9fb3c8;">${esc(page.how)}</p>
   ${faqHtml}
 </main>`;
