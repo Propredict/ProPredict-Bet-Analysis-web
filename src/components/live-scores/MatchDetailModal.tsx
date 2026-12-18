@@ -1,6 +1,6 @@
 import { useEffect, useCallback, useState, useMemo } from "react";
 import { createPortal } from "react-dom";
-import { X, BarChart3, Users, TrendingUp, History, Activity, UserCheck } from "lucide-react";
+import { X, BarChart3, Users, TrendingUp, History, Activity, UserCheck, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -14,15 +14,34 @@ import { OddsTab } from "./tabs/OddsTab";
 import { H2HTab } from "./tabs/H2HTab";
 import { SeasonStatsTab } from "./tabs/SeasonStatsTab";
 import { PlayersTab } from "./tabs/PlayersTab";
+import { InjuriesTab } from "./tabs/InjuriesTab";
 
+export type AnalysisDetailTab = "season-stats" | "odds" | "injuries" | "h2h";
+
+export function getAnalysisDetailTab(factor: string): AnalysisDetailTab | null {
+  switch (factor.trim().toLowerCase()) {
+    case "season stats":
+    case "recent form":
+    case "home/away split": return "season-stats";
+    case "bookmaker odds": return "odds";
+    case "injuries": return "injuries";
+    case "head-to-head": return "h2h";
+    default: return null;
+  }
+}
 
 interface MatchDetailModalProps {
   match: Match | null;
   onClose: () => void;
+  initialTab?: AnalysisDetailTab | "statistics";
 }
 
-export function MatchDetailModal({ match, onClose }: MatchDetailModalProps) {
-  const [activeTab, setActiveTab] = useState("statistics");
+export function MatchDetailModal({ match, onClose, initialTab = "statistics" }: MatchDetailModalProps) {
+  const [activeTab, setActiveTab] = useState<string>(initialTab);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [match?.id, initialTab]);
 
   const { data: details, loading, error } = useMatchDetails(match?.id ?? null);
 
@@ -53,13 +72,14 @@ export function MatchDetailModal({ match, onClose }: MatchDetailModalProps) {
       { value: "lineups", label: "Lineups", icon: Users, always: false, hasData: hasLineups },
       { value: "players", label: "Players", icon: UserCheck, always: false, hasData: hasPlayers },
       { value: "season-stats", label: "Season", icon: Activity, always: true },
-      { value: "odds", label: "Odds", icon: TrendingUp, always: false, hasData: hasOdds },
+      { value: "odds", label: "Odds", icon: TrendingUp, always: initialTab === "odds", hasData: hasOdds },
+      ...(initialTab !== "statistics" ? [{ value: "injuries", label: "Injuries", icon: AlertTriangle, always: true }] : []),
       { value: "h2h", label: "H2H", icon: History, always: true },
     ];
     // While loading, show all tabs; after loading, hide empty optional tabs
     if (loading || oddsLoading) return tabs;
     return tabs.filter(t => t.always || t.hasData);
-  }, [loading, oddsLoading, hasPlayers, hasLineups, hasOdds]);
+  }, [loading, oddsLoading, hasPlayers, hasLineups, hasOdds, initialTab]);
 
   // Reset to stats if current tab got hidden
   useEffect(() => {
@@ -117,6 +137,9 @@ export function MatchDetailModal({ match, onClose }: MatchDetailModalProps) {
         onClick={onClose}
       >
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Match details"
           className="h-full min-h-0 w-full max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border-2 border-primary/40 bg-card text-foreground shadow-2xl shadow-primary/20"
           onClick={(e) => e.stopPropagation()}
         >
@@ -126,7 +149,7 @@ export function MatchDetailModal({ match, onClose }: MatchDetailModalProps) {
               {match.league} • {match.leagueCountry}
               {getStatusBadge()}
             </div>
-            <Button size="icon" variant="ghost" onClick={onClose} className="text-primary-foreground hover:bg-primary-foreground/15">
+            <Button aria-label="Close match details" size="icon" variant="ghost" onClick={onClose} className="text-primary-foreground hover:bg-primary-foreground/15">
               <X className="h-4 w-4" />
             </Button>
           </div>
@@ -225,6 +248,10 @@ export function MatchDetailModal({ match, onClose }: MatchDetailModalProps) {
                   odds={lazyOdds}
                   loading={oddsLoading}
                 />
+              </TabsContent>
+
+              <TabsContent value="injuries" className="m-0">
+                <InjuriesTab injuries={details?.injuries ?? []} loading={loading} />
               </TabsContent>
 
               <TabsContent value="h2h" className="m-0">

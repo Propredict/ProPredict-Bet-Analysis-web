@@ -12,6 +12,8 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { ChevronDown, Brain, Star, Heart, Radio, Loader2, Crown, Sparkles, CheckCircle2, Flame, Zap, DollarSign, ShieldCheck } from "lucide-react";
 import { TicketTeamCrest, findTicketTeamLogo } from "@/components/tickets/TicketTeamCrest";
 import { getAIBestPick } from "./MarketTabs/MainMarketTab";
+import { MatchDetailModal, getAnalysisDetailTab, type AnalysisDetailTab } from "@/components/live-scores/MatchDetailModal";
+import type { Match } from "@/hooks/useLiveScores";
 
 // Top-tier leagues that always deserve a "BIG MATCH" highlight even when confidence is low
 const BIG_MATCH_LEAGUES = [
@@ -109,6 +111,26 @@ const AIPredictionCardInner = ({
 }: Props) => {
   const navigate = useNavigate();
   const [isAnalysisOpen, setIsAnalysisOpen] = useState(false);
+  const [analysisDetailTab, setAnalysisDetailTab] = useState<AnalysisDetailTab | null>(null);
+  // Only provider fixture IDs can open match details; never substitute a prediction ID.
+  const hasFixtureId = /^\d+$/.test(String(prediction.match_id)) && Number(prediction.match_id) > 0;
+  const detailMatch: Match = teamMatches?.find((m) => String(m.id) === String(prediction.match_id)) as Match ?? {
+    id: prediction.match_id,
+    homeTeam: prediction.home_team,
+    awayTeam: prediction.away_team,
+    homeTeamId: 0,
+    awayTeamId: 0,
+    homeScore: null,
+    awayScore: null,
+    status: "upcoming",
+    minute: null,
+    startTime: prediction.match_time,
+    league: prediction.league ?? "Football",
+    leagueCountry: "",
+    leagueLogo: null,
+    homeLogo: null,
+    awayLogo: null,
+  };
   const { getUnlockMethod, canAccess } = useUserPlan();
   const { isAndroidApp } = usePlatform();
   const queryClient = useQueryClient();
@@ -497,7 +519,19 @@ const AIPredictionCardInner = ({
                            !/^step\d*_/i.test(f)
                          )
                          .slice(0, displayTier === "premium" ? 5 : 3)
-                         .map((factor, i) => (
+                         .map((factor, i) => {
+                           const targetTab = getAnalysisDetailTab(factor);
+                           return targetTab && hasFixtureId ? (
+                             <button
+                               key={i}
+                               type="button"
+                               onClick={() => setAnalysisDetailTab(targetTab)}
+                               aria-label={`View ${factor}`}
+                               className="inline-flex min-h-8 items-center gap-1 rounded-md border border-primary/25 bg-primary/10 px-2 py-1 text-[10px] font-semibold text-primary hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                             >
+                               {factor} <ChevronDown className="h-3 w-3 -rotate-90" />
+                             </button>
+                           ) : (
                          <Badge 
                            key={i} 
                            variant="secondary" 
@@ -505,7 +539,8 @@ const AIPredictionCardInner = ({
                          >
                            {factor}
                          </Badge>
-                       ))}
+                           );
+                         })}
                      </div>
                    )}
                     {/* Confidence breakdown removed — internal scoring detail, not user-facing */}
@@ -604,6 +639,9 @@ const AIPredictionCardInner = ({
           </p>
         </div>
       </CardContent>
+      {analysisDetailTab && hasAccess && hasFixtureId && (
+        <MatchDetailModal match={detailMatch} initialTab={analysisDetailTab} onClose={() => setAnalysisDetailTab(null)} />
+      )}
     </Card>
   );
 }
