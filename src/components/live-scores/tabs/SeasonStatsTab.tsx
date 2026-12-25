@@ -1,6 +1,9 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Shield, Target, TrendingUp, Flame } from "lucide-react";
 import { TeamSeasonStats } from "@/hooks/useTeamStats";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import type { SeasonSection } from "../analysisDetailNavigation";
 
 interface SeasonStatsTabProps {
   homeStats: TeamSeasonStats | null;
@@ -8,6 +11,7 @@ interface SeasonStatsTabProps {
   loading: boolean;
   homeTeam: string;
   awayTeam: string;
+  initialSection?: SeasonSection;
 }
 
 function StatRow({ label, homeVal, awayVal, bold = false }: { label: string; homeVal: string | number; awayVal: string | number; bold?: boolean }) {
@@ -65,7 +69,9 @@ function ColumnHeaders({ homeTeam, awayTeam, homeLogo, awayLogo, homeCoach, away
   );
 }
 
-export function SeasonStatsTab({ homeStats, awayStats, loading, homeTeam, awayTeam }: SeasonStatsTabProps) {
+export function SeasonStatsTab({ homeStats, awayStats, loading, homeTeam, awayTeam, initialSection = "summary" }: SeasonStatsTabProps) {
+  const [section, setSection] = useState<SeasonSection>(initialSection);
+  useEffect(() => { setSection(initialSection); }, [initialSection, homeTeam, awayTeam]);
   if (loading) {
     return (
       <div className="p-4 space-y-3">
@@ -79,7 +85,7 @@ export function SeasonStatsTab({ homeStats, awayStats, loading, homeTeam, awayTe
   if (!homeStats || !awayStats) {
     return (
       <div className="p-8 text-center text-muted-foreground text-sm">
-        Season statistics not available for this match.
+        {section === "form" ? "Recent form" : section === "home-away" ? "Home/away statistics" : "Season statistics"} not available for this match.
       </div>
     );
   }
@@ -89,6 +95,19 @@ export function SeasonStatsTab({ homeStats, awayStats, loading, homeTeam, awayTe
 
   return (
     <div className="max-h-[400px] overflow-y-auto">
+      <div className="flex flex-wrap gap-1 p-2 border-b border-border" aria-label="Season sections">
+        {([
+          ["summary", "Season stats"], ["form", "Recent form"], ["home-away", "Home/away split"],
+        ] as const).map(([value, label]) => (
+          <Button key={value} size="sm" variant={section === value ? "default" : "outline"}
+            aria-pressed={section === value} onClick={() => setSection(value)} className="text-xs">
+            {label}
+          </Button>
+        ))}
+      </div>
+      <h3 className="px-3 pt-3 text-sm font-semibold">
+        {section === "form" ? "Recent form" : section === "home-away" ? "Home/away split" : "Season statistics"}
+      </h3>
       <ColumnHeaders
         homeTeam={homeTeam}
         awayTeam={awayTeam}
@@ -99,6 +118,7 @@ export function SeasonStatsTab({ homeStats, awayStats, loading, homeTeam, awayTe
       />
 
       {/* Form */}
+      {section !== "home-away" && <>
       <div className="px-3 py-2 grid grid-cols-3 text-xs">
         <span className="text-center tracking-widest font-mono">
           {h.form.slice(-6).split("").map((c, i) => (
@@ -112,8 +132,29 @@ export function SeasonStatsTab({ homeStats, awayStats, loading, homeTeam, awayTe
           ))}
         </span>
       </div>
+      {section === "form" && <p className="px-3 pb-3 text-center text-xs text-muted-foreground">Last {Math.min(6, h.form.length)} / {Math.min(6, a.form.length)} available results · W = Win · D = Draw · L = Loss</p>}
+      </>}
+
+      {section === "home-away" && <>
+        {(["home", "away"] as const).map((venue) => (
+          <div key={venue}>
+            <SectionHeader icon={<Shield className="h-3.5 w-3.5 text-primary" />} title={venue === "home" ? "At home" : "Away from home"} />
+            <StatRow label="Games Played" homeVal={h.fixtures.played[venue]} awayVal={a.fixtures.played[venue]} bold />
+            <StatRow label="Wins" homeVal={h.fixtures.wins[venue]} awayVal={a.fixtures.wins[venue]} />
+            <StatRow label="Draws" homeVal={h.fixtures.draws[venue]} awayVal={a.fixtures.draws[venue]} />
+            <StatRow label="Losses" homeVal={h.fixtures.losses[venue]} awayVal={a.fixtures.losses[venue]} />
+            <StatRow label="Goals For" homeVal={h.goals.for.total[venue]} awayVal={a.goals.for.total[venue]} />
+            <StatRow label="Goals Against" homeVal={h.goals.against.total[venue]} awayVal={a.goals.against.total[venue]} />
+            <StatRow label="Avg GF" homeVal={h.goals.for.average[venue]} awayVal={a.goals.for.average[venue]} />
+            <StatRow label="Avg GA" homeVal={h.goals.against.average[venue]} awayVal={a.goals.against.average[venue]} />
+            <StatRow label="Clean Sheets" homeVal={h.cleanSheet[venue]} awayVal={a.cleanSheet[venue]} />
+            <StatRow label="Failed to Score" homeVal={h.failedToScore[venue]} awayVal={a.failedToScore[venue]} />
+          </div>
+        ))}
+      </>}
 
       {/* Fixtures */}
+      {section === "summary" && <>
       <SectionHeader icon={<Shield className="h-3.5 w-3.5 text-primary" />} title="Fixtures" />
       <StatRow label="Games Played" homeVal={h.fixtures.played.total} awayVal={a.fixtures.played.total} bold />
       <StatRow label="Wins" homeVal={h.fixtures.wins.total} awayVal={a.fixtures.wins.total} />
@@ -156,6 +197,7 @@ export function SeasonStatsTab({ homeStats, awayStats, loading, homeTeam, awayTe
       {(h.biggestWins.home || a.biggestWins.home) && (
         <StatRow label="Biggest Win" homeVal={h.biggestWins.home || h.biggestWins.away || "-"} awayVal={a.biggestWins.home || a.biggestWins.away || "-"} />
       )}
+      </>}
     </div>
   );
 }

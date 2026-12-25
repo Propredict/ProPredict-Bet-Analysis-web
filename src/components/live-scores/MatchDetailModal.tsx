@@ -16,19 +16,8 @@ import { SeasonStatsTab } from "./tabs/SeasonStatsTab";
 import { PlayersTab } from "./tabs/PlayersTab";
 import { InjuriesTab } from "./tabs/InjuriesTab";
 
-export type AnalysisDetailTab = "season-stats" | "odds" | "injuries" | "h2h";
-
-export function getAnalysisDetailTab(factor: string): AnalysisDetailTab | null {
-  switch (factor.trim().toLowerCase()) {
-    case "season stats":
-    case "recent form":
-    case "home/away split": return "season-stats";
-    case "bookmaker odds": return "odds";
-    case "injuries": return "injuries";
-    case "head-to-head": return "h2h";
-    default: return null;
-  }
-}
+import { getMatchDetailTab, getSeasonSection, type AnalysisDetailTab } from "./analysisDetailNavigation";
+export { getAnalysisDetailTab, type AnalysisDetailTab } from "./analysisDetailNavigation";
 
 interface MatchDetailModalProps {
   match: Match | null;
@@ -37,10 +26,10 @@ interface MatchDetailModalProps {
 }
 
 export function MatchDetailModal({ match, onClose, initialTab = "statistics" }: MatchDetailModalProps) {
-  const [activeTab, setActiveTab] = useState<string>(initialTab);
+  const [activeTab, setActiveTab] = useState<string>(getMatchDetailTab(initialTab));
 
   useEffect(() => {
-    setActiveTab(initialTab);
+    setActiveTab(getMatchDetailTab(initialTab));
   }, [match?.id, initialTab]);
 
   const { data: details, loading, error } = useMatchDetails(match?.id ?? null);
@@ -215,6 +204,7 @@ export function MatchDetailModal({ match, onClose, initialTab = "statistics" }: 
                   loading={loading}
                   homeTeam={match.homeTeam}
                   awayTeam={match.awayTeam}
+                  initialSection={getSeasonSection(initialTab)}
                 />
               </TabsContent>
 
