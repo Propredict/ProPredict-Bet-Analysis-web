@@ -114,7 +114,7 @@ const AIPredictionCardInner = ({
   const [analysisDetailTab, setAnalysisDetailTab] = useState<AnalysisDetailTab | null>(null);
   // Only provider fixture IDs can open match details; never substitute a prediction ID.
   const hasFixtureId = /^\d+$/.test(String(prediction.match_id)) && Number(prediction.match_id) > 0;
-  const detailMatch: Match = teamMatches?.find((m) => String(m.id) === String(prediction.match_id)) as Match ?? {
+  const detailMatch: Match = {
     id: prediction.match_id,
     homeTeam: prediction.home_team,
     awayTeam: prediction.away_team,

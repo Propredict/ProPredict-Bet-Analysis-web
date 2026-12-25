@@ -34,7 +34,9 @@ const DialogContent = React.forwardRef<
     androidSafeLayout?: boolean;
   }
 >(({ className, children, androidSafeLayout = false, ...props }, ref) => {
-  const useSafeLayout = androidSafeLayout && getIsAndroidApp();
+  // Every Android dialog needs an untransformed layer, including the first
+  // notification prompt and the rating dialog. Keep desktop positioning intact.
+  const useSafeLayout = getIsAndroidApp();
   const content = (
     <DialogPrimitive.Content
       ref={ref}
