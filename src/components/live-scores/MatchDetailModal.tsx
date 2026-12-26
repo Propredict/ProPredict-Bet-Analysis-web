@@ -204,7 +204,6 @@ export function MatchDetailModal({ match, onClose, initialTab = "statistics" }: 
                   loading={loading}
                   homeTeam={match.homeTeam}
                   awayTeam={match.awayTeam}
-                  initialSection={getSeasonSection(initialTab)}
                 />
               </TabsContent>
 
@@ -223,6 +222,7 @@ export function MatchDetailModal({ match, onClose, initialTab = "statistics" }: 
                   loading={teamStatsLoading}
                   homeTeam={match.homeTeam}
                   awayTeam={match.awayTeam}
+                  initialSection={getSeasonSection(initialTab)}
                 />
               </TabsContent>
 
